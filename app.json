@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "ZoomikoKids Baby",
+    "slug": "zoomikokids-baby",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.zoomikokids.baby"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#BFE9FF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.zoomikokids.baby"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "backgroundColor": "#FFF4DE"
+  }
+}
