@@ -2,7 +2,12 @@ import * as Speech from 'expo-speech';
 import * as Haptics from 'expo-haptics';
 import { createAudioPlayer, type AudioPlayer } from 'expo-audio';
 import { Platform } from 'react-native';
-import { CLIPS, SPRITES } from '../voice/manifest';
+import { CLIPS as BASE_CLIPS, SPRITES as BASE_SPRITES } from '../voice/manifest';
+import { EXTRA_CLIPS, EXTRA_SPRITES } from '../voice/extra';
+
+const SPRITES = [...BASE_SPRITES, ...EXTRA_SPRITES];
+const CLIPS: Record<string, [number, number, number]> = { ...BASE_CLIPS };
+for (const [k, [i, a, b]] of Object.entries(EXTRA_CLIPS)) CLIPS[k] = [i + BASE_SPRITES.length, a, b];
 import { cleanSpeech, clipKey, sentences } from './sentences';
 
 /** Who is speaking. Each character has its own recorded voice. */
