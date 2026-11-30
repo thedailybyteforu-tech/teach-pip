@@ -48,7 +48,7 @@ export function ABCGame({ onBack }: { onBack: () => void }) {
             <Text style={styles.arrowText}>▶</Text>
           </Pressable>
         </View>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.strip}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.stripBox} contentContainerStyle={styles.strip}>
           {ABC.map(([l], k) => (
             <Pressable key={l} accessibilityRole="button" onPress={() => setI(k)} style={[styles.chip, k === i && styles.chipOn]}>
               <Text style={[styles.chipText, k === i && { color: '#fff' }]}>{l}</Text>
@@ -69,6 +69,7 @@ const styles = StyleSheet.create({
   arrows: { flexDirection: 'row', gap: 16, alignItems: 'center' },
   arrow: { width: 78, height: 78, borderRadius: 39, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   arrowText: { fontSize: 34, color: B.ink },
+  stripBox: { flexGrow: 0, alignSelf: "stretch" },
   strip: { gap: 6, paddingHorizontal: 12, paddingVertical: 6 },
   chip: { width: 44, height: 44, borderRadius: 22, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   chipOn: { backgroundColor: B.ink },
