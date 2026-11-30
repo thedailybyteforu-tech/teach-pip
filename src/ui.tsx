@@ -3,6 +3,10 @@ import { Animated, Easing, Pressable, StyleSheet, Text, View, type StyleProp, ty
 import { hush, say, type VoiceId } from './lib/voice';
 import { B, ND } from './theme';
 import type { BuddyId } from './zk/characters';
+import { cheer } from './zk/cheer';
+
+/** Lines that celebrate something the child did: the speaker shows their cheering pose. */
+const HAPPY = /(you did it|well done|great job|^yes|that's|it fits|a match|you found|is here|nom nom|looking good|i love it|so big|is for|make |is still|it floats|it sinks|it sprouted|a sunflower|it's me|thank you|oink oink! hello)/i;
 
 /** A game screen: a big round back button and the game below. */
 export function Screen({ onBack, bg = B.bg, children }: { onBack: () => void; bg?: string; children: React.ReactNode }) {
@@ -31,6 +35,7 @@ export function useTalk() {
     say(text, id as VoiceId);
     if (id === 'pip') return;
     setWho(id);
+    if (HAPPY.test(text)) cheer(id);
     if (t.current) clearTimeout(t.current);
     t.current = setTimeout(() => setWho(null), ms ?? Math.max(900, text.length * 70));
   }, []);

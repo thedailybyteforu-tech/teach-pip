@@ -20,23 +20,47 @@ import { Garden } from './src/games/Garden';
 import { PaintMix } from './src/games/Paint';
 import { Bedtime } from './src/games/Bedtime';
 import { Shows } from './src/games/Shows';
+import { ColourFind } from './src/games/ColourFind';
+import { Shapes } from './src/games/Shapes';
+import { BigSmall } from './src/games/BigSmall';
+import { Farm } from './src/games/Farm';
+import { Memory } from './src/games/Memory';
+import { Puzzle } from './src/games/Puzzle';
+import { DressUp } from './src/games/DressUp';
+import { Vehicles } from './src/games/Vehicles';
 
-type Game = { id: string; title: string; icon: string; host: BuddyId; age: string; learn: string; C: React.ComponentType<{ onBack: () => void }> };
+type Section = 'Watch' | 'Play' | 'Learn' | 'Calm';
+type Game = { id: string; title: string; icon: string; host: BuddyId; age: string; learn: string; section: Section; C: React.ComponentType<{ onBack: () => void }> };
 
 export const GAMES: Game[] = [
-  { id: 'shows', title: 'Shows', icon: '📺', host: 'zoomi', age: '1½+', learn: 'Listening, new words, characters who take turns and share', C: Shows },
-  { id: 'bubbles', title: 'Bubble Pop', icon: '🫧', host: 'bloop', age: '1½+', learn: 'Cause and effect, hand–eye skills', C: Bubbles },
-  { id: 'friends', title: 'Hello Friends', icon: '👋', host: 'pinky', age: '1½+', learn: 'Sounds, names, careful listening ("Who says that?")', C: Friends },
-  { id: 'peekaboo', title: 'Peekaboo', icon: '🙈', host: 'rio', age: '1½+', learn: 'Object permanence and memory', C: Peekaboo },
-  { id: 'music', title: 'Rainbow Band', icon: '🎵', host: 'bobble', age: '1½+', learn: 'Rhythm, high and low notes', C: Music },
-  { id: 'bath', title: 'Bath Time', icon: '🛁', host: 'pinky', age: '2+', learn: 'Finger control, everyday routines', C: Bath },
-  { id: 'feed', title: 'Snack Time', icon: '🍎', host: 'grumbo', age: '2+', learn: 'Food words, listening and matching', C: Feed },
-  { id: 'count', title: 'Count With Me', icon: '🔢', host: 'nibbles', age: '2+', learn: 'Counting one-to-one, numbers 1–10', C: Count },
-  { id: 'paint', title: 'Colour Mix', icon: '🎨', host: 'mona', age: '2½+', learn: 'Colour names and mixing', C: PaintMix },
-  { id: 'abc', title: 'ABC', icon: '🔤', host: 'mona', age: '2½+', learn: 'Letter names and first sounds', C: ABCGame },
-  { id: 'garden', title: 'Little Garden', icon: '🌱', host: 'brocco', age: '2½+', learn: 'What plants need: water and sunshine', C: Garden },
-  { id: 'splash', title: 'Sink or Float', icon: '💦', host: 'kiki', age: '3+', learn: 'First science: heavy, light, sink, float', C: SinkFloat },
-  { id: 'bedtime', title: 'Sleepy Time', icon: '🌙', host: 'snoozle', age: '1½+', learn: 'Calming down, a gentle bedtime routine', C: Bedtime },
+  { id: 'shows', section: 'Watch', title: 'Shows', icon: '📺', host: 'zoomi', age: '1½+', learn: 'Listening, new words, characters who take turns and share', C: Shows },
+  { id: 'bubbles', section: 'Play', title: 'Bubble Pop', icon: '🫧', host: 'bloop', age: '1½+', learn: 'Cause and effect, hand–eye skills', C: Bubbles },
+  { id: 'friends', section: 'Play', title: 'Hello Friends', icon: '👋', host: 'pinky', age: '1½+', learn: 'Sounds, names, careful listening ("Who says that?")', C: Friends },
+  { id: 'peekaboo', section: 'Play', title: 'Peekaboo', icon: '🙈', host: 'rio', age: '1½+', learn: 'Object permanence and memory', C: Peekaboo },
+  { id: 'music', section: 'Play', title: 'Rainbow Band', icon: '🎵', host: 'bobble', age: '1½+', learn: 'Rhythm, high and low notes', C: Music },
+  { id: 'vehicles', section: 'Play', title: 'Beep Beep', icon: '🚗', host: 'rio', age: '1½+', learn: 'Vehicle names and sounds', C: Vehicles },
+  { id: 'bath', section: 'Play', title: 'Bath Time', icon: '🛁', host: 'pinky', age: '2+', learn: 'Finger control, everyday routines', C: Bath },
+  { id: 'dress', section: 'Play', title: 'Dress Up', icon: '🎀', host: 'pinky', age: '2+', learn: 'Clothes words, making choices', C: DressUp },
+  { id: 'feed', section: 'Play', title: 'Snack Time', icon: '🍎', host: 'grumbo', age: '2+', learn: 'Food words, listening and matching', C: Feed },
+  { id: 'farm', section: 'Learn', title: 'Animal Friends', icon: '🐮', host: 'zoomi', age: '1½+', learn: 'Animal names and sounds, listening', C: Farm },
+  { id: 'colours', section: 'Learn', title: 'Colour Finder', icon: '🎈', host: 'mona', age: '2+', learn: 'Naming and finding 8 colours', C: ColourFind },
+  { id: 'shapes', section: 'Learn', title: 'Shape Sorter', icon: '🔺', host: 'roarbow', age: '2+', learn: 'Six shapes and matching', C: Shapes },
+  { id: 'bigsmall', section: 'Learn', title: 'Big & Small', icon: '🐘', host: 'zoomi', age: '2+', learn: 'Comparing sizes, first opposites', C: BigSmall },
+  { id: 'count', section: 'Learn', title: 'Count With Me', icon: '🔢', host: 'nibbles', age: '2+', learn: 'Counting one-to-one, numbers 1–10', C: Count },
+  { id: 'memory', section: 'Learn', title: 'Memory Match', icon: '🃏', host: 'kiki', age: '2½+', learn: 'Memory and concentration', C: Memory },
+  { id: 'puzzle', section: 'Learn', title: 'Puzzles', icon: '🧩', host: 'roarbow', age: '2½+', learn: 'Spatial thinking, part and whole', C: Puzzle },
+  { id: 'paint', section: 'Learn', title: 'Colour Mix', icon: '🎨', host: 'mona', age: '2½+', learn: 'Colour names and mixing', C: PaintMix },
+  { id: 'abc', section: 'Learn', title: 'ABC', icon: '🔤', host: 'mona', age: '2½+', learn: 'Letter names and first sounds', C: ABCGame },
+  { id: 'garden', section: 'Learn', title: 'Little Garden', icon: '🌱', host: 'brocco', age: '2½+', learn: 'What plants need: water and sunshine', C: Garden },
+  { id: 'splash', section: 'Learn', title: 'Sink or Float', icon: '💦', host: 'kiki', age: '3+', learn: 'First science: heavy, light, sink, float', C: SinkFloat },
+  { id: 'bedtime', section: 'Calm', title: 'Sleepy Time', icon: '🌙', host: 'snoozle', age: '1½+', learn: 'Calming down, a gentle bedtime routine', C: Bedtime },
+];
+
+const SECTIONS: { id: Section; label: string }[] = [
+  { id: 'Watch', label: '📺 Watch' },
+  { id: 'Play', label: '🧸 Play' },
+  { id: 'Learn', label: '🌟 Learn' },
+  { id: 'Calm', label: '🌙 Calm' },
 ];
 
 export default function App() {
@@ -133,9 +157,16 @@ function Home({ onOpen, onParents }: { onOpen: (g: Game) => void; onParents: () 
           <Text style={styles.parentsText}>👪</Text>
         </Pressable>
       </View>
-      <ScrollView contentContainerStyle={styles.grid}>
-        {GAMES.map((g, i) => (
-          <Tile key={g.id} g={g} tint={TILES[i % TILES.length]} onPress={() => onOpen(g)} />
+      <ScrollView contentContainerStyle={styles.scroll}>
+        {SECTIONS.map((sec) => (
+          <View key={sec.id} style={styles.section}>
+            <Text style={styles.sectionTitle}>{sec.label}</Text>
+            <View style={styles.grid}>
+              {GAMES.filter((g) => g.section === sec.id).map((g) => (
+                <Tile key={g.id} g={g} tint={TILES[GAMES.indexOf(g) % TILES.length]} onPress={() => onOpen(g)} />
+              ))}
+            </View>
+          </View>
         ))}
       </ScrollView>
     </View>
@@ -273,7 +304,10 @@ const styles = StyleSheet.create({
   brandBaby: { fontSize: 20, fontWeight: '900', color: '#FF7BAC', marginTop: -4 },
   parents: { width: 52, height: 52, borderRadius: 26, backgroundColor: '#fff', alignItems: 'center', justifyContent: 'center' },
   parentsText: { fontSize: 24 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12, padding: 14, paddingBottom: 40, maxWidth: 620, alignSelf: 'center' },
+  scroll: { paddingBottom: 40 },
+  section: { maxWidth: 680, width: '100%', alignSelf: 'center', paddingHorizontal: 14, paddingTop: 10 },
+  sectionTitle: { fontSize: 20, fontWeight: '900', color: B.ink, marginBottom: 8, marginLeft: 4 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 12 },
   tile: { width: 158, height: 172, borderRadius: 32, alignItems: 'center', justifyContent: 'flex-end', paddingBottom: 10 },
   tileIcon: { position: 'absolute', top: 8, right: 12, fontSize: 30 },
   tileText: { fontSize: 17, fontWeight: '900', color: B.ink, marginTop: 2 },

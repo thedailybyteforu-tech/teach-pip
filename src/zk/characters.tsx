@@ -3,6 +3,8 @@ import { Animated, Image, Pressable } from 'react-native';
 import Svg, { Circle, Ellipse, G, Path, Rect } from 'react-native-svg';
 import { ND } from '../theme';
 import { ART } from './art';
+import { POSES } from './poses';
+import { useCheer } from './cheer';
 
 /**
  * The ZoomikoKids cast, drawn from the series' character sheets (colours are the sheets' own).
@@ -446,12 +448,15 @@ export function Buddy({
   size = 140,
   talking = false,
   still = false,
+  plain = false,
   onPress,
 }: {
   id: BuddyId;
   size?: number;
   talking?: boolean;
   still?: boolean;
+  /** Keep the standing pose (for scenes that place things on the character). */
+  plain?: boolean;
   onPress?: () => void;
 }) {
   const bob = useRef(new Animated.Value(0)).current;
@@ -492,7 +497,19 @@ export function Buddy({
     return () => a.stop();
   }, [talking, talk]);
 
-  const art = ART[id];
+  // Extra poses: cheering after a success, waving while talking; the standing pose otherwise.
+  const cheering = useCheer(id);
+  const pose = POSES[id];
+  const hop = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (!cheering) return;
+    hop.setValue(0);
+    Animated.sequence([
+      Animated.timing(hop, { toValue: 1, duration: 160, useNativeDriver: ND }),
+      Animated.spring(hop, { toValue: 0, friction: 3, tension: 90, useNativeDriver: ND }),
+    ]).start();
+  }, [cheering, hop]);
+  const art = (!plain && cheering && pose?.cheer) || (!plain && talking && pose?.talk) || ART[id];
   const svg = art ? (
     <Animated.View
       style={{
@@ -512,7 +529,7 @@ export function Buddy({
   );
 
   return (
-    <Animated.View style={{ transform: [{ translateY: bob }, { scale: squish }] }}>
+    <Animated.View style={{ transform: [{ translateY: Animated.add(bob, hop.interpolate({ inputRange: [0, 1], outputRange: [0, -size * 0.18] })) }, { scale: squish }] }}>
       {onPress ? (
         <Pressable onPress={press} accessibilityRole="button" accessibilityLabel={CAST[id].name}>
           {svg}
